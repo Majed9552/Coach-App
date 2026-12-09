@@ -156,6 +156,8 @@ ol.steps{margin:8px 0 0;padding-inline-start:22px;font-size:14px;line-height:2}
 .bangRow{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(125,211,252,.7)}
 .bangRow .q{flex:1;font-size:13.5px;font-weight:700;line-height:1.6}
 .bangRow button{min-width:52px}
+bdi{unicode-bidi:isolate}
+bdi.mny{font-variant-numeric:tabular-nums;white-space:nowrap}
 .exAnim{background:#fff;border-radius:12px;border:1px solid var(--sky3)}
 .guardOpt{width:100%;text-align:right;margin-top:8px}
 
@@ -174,6 +176,7 @@ ol.steps{margin:8px 0 0;padding-inline-start:22px;font-size:14px;line-height:2}
       <div class="heroStat"><b id="hFat">—</b><span>دهونك التقديرية ٪</span></div>
       <div class="heroStat"><b id="hDay">—</b><span>يومك بالبرنامج</span></div>
     </div>
+    <p id="heroBase" style="position:relative;z-index:1;margin:12px 0 0;background:rgba(255,255,255,.6);border:1.5px dashed rgba(255,255,255,.95);border-radius:12px;padding:8px 10px;font-size:12px">📌 القيم بالأعلى من <b>نقطة البداية الموثقة</b> — ٩٢٫٨٥كغ · خصر ١٢٠سم · ٩ ديسمبر ٢٠٢٦. أول وزن جديد تُدخله بقسم «اليوم» يأخذ مكانها تلقائيًا.</p>
   </div>
 
   <!-- ================= اليوم ================= -->
@@ -287,7 +290,7 @@ ol.steps{margin:8px 0 0;padding-inline-start:22px;font-size:14px;line-height:2}
     </div>
     <div class="card">
       <h2>🏷️ حكم عضوية Costco</h2>
-      <div class="note" style="margin-top:6px"><b>الحكم الآن: لا تُجدَّد.</b> العادية Gold Star ‏٦٥$ + ضريبة ≈ <b>٧٤٫٧٣$/سنة</b>، والتنفيذية ١٣٠$ + ضريبة ≈ ١٤٩٫٤٧$ — غير موصى بها لك. بالأسعار الموثقة، Costco ليس الأرخص لسلّتك: الدجاج أرخص عند Maxi وSuper C في حيّك نفسه، وبياض البيض أرخص موثقًا عند Walmart Décarie.</div>
+      <div class="note" style="margin-top:6px"><b>الحكم الآن: لا تُجدَّد.</b> العادية Gold Star ‏<bdi>٦٥$</bdi> + ضريبة ≈ <b><bdi>٧٤٫٧٣$</bdi>/سنة</b>، والتنفيذية <bdi>١٣٠$</bdi> + ضريبة ≈ <bdi>١٤٩٫٤٧$</bdi> — غير موصى بها لك. بالأسعار الموثقة، Costco ليس الأرخص لسلّتك: الدجاج أرخص عند Maxi وSuper C في حيّك نفسه، وبياض البيض أرخص موثقًا عند Walmart Décarie.</div>
       <div class="field" style="margin-top:10px"><label>سعر رف Kirkland لبياض البيض (٤ × ٥٠٠غ) إن رأيته داخل Costco يومًا ($)</label><input type="number" inputmode="decimal" step="0.01" id="inCostcoEW" placeholder="مثال 12.99 — غير موثق أونلاين لمستودعات مونتريال"></div>
       <div id="costcoVerdict"></div>
       <div class="note">رزك الفعلي هو رز بسمتي طويل (Gelda Gold) — كيس ٦كغ عندك بالبيت ويكفيك ~٤٣ أسبوعًا، فهو خارج سلّة Costco أصلًا ولا يبرر أي تجديد عضوية.</div>
@@ -592,12 +595,12 @@ ol.steps{margin:8px 0 0;padding-inline-start:22px;font-size:14px;line-height:2}
       <h2>🏥 مراكز الفحص — المسار الحكومي أولًا (بيانات موثقة ٢٠٢٦-١٢-٠٩)</h2>
       <div class="okBox" style="margin-top:6px"><b>✅ المسار الموصى به — مونتريال:</b><br>
       ١ — <b>التحويل بلا طبيب عائلة:</b> اتصل بـGAP على <b>٨١١ خيار ٣</b> أو عبّئ النموذج الرقمي — مجاني، ومهني يكتب التحويل لك. وبالتوازي سجّل بـGAMF للمستقبل.<br>
-      ٢ — <b>التنفيذ بمختبر عام:</b> نقطة NDG — <b>CLSC Benny Farm ‏، 6484 Monkland Ave</b> — السحب بموعد عبر Clic Santé أو 514-734-9911 — التكلفة <b>٠$</b> للغالبية الساحقة من لوحتك.</div>
-      <div class="note"><b>المتمم المدفوع الأرخص للعالق فقط — Lilium Diagnostics</b> (1500 Atwater / 1538 Sherbrooke Ouest #200؛ حجز أونلاين بمسار «عندي وصفة/ليس عندي وصفة» لبنود محددة؛ نتائج غالبًا بنفس اليوم بالإيميل): Vitamin D ‏٤٠$ · PSA ‏٥٠$ · Homocysteine ‏٨٠$ · Zinc ‏٥٠$ — وApoB وDHT غير منشورَي السعر عنده (يحتاجان استفسارًا). سقف المتمم الواقعي ~٩٠–٢٢٠$، ولا يُدفع بند قبل محاولة العام.</div>
-      <div class="warnBox">⚠️ <b>حقيقة مقارنة لا توصية:</b> الخاص الكامل عند Lilium = <b>٨٨٩$</b> (قائمة منشورة + رسم زيارة ٢٩$) — يتجاوز حدك ١٥٠$ بنحو ستة أضعاف. لا تشترِ الحزمة الكاملة؛ مسارك الحكومي يغطي لوحتك بـ٠$ تقريبًا.</div>
-      <div class="note"><b>سائل منوي خاص إن أردت سرعة (مونتريال):</b> Cryogam ‏١٥٠$ / ovo ‏٢٥٠$ — والعام بتحويل مغطى. <b>دراسة النوم:</b> لا شراء الآن (مراقبة فقط) — خاصها ٢٩٥–٥٥٠$ وبوصفة، والعام بتحويل إن ارتفع فرزك.</div>
-      <div class="note"><b>إدمنتون (بديل انتقال):</b> APL عام بتحويل = ٠$ للمستطب؛ أرخص تحويل بلا طبيب عائلة: TeleTest ‏٤٩$ (حزم هرمونات ٧٩$) أو Tia Health مجاني بحملة بطاقة ألبرتا. فيتامين D مقيّد بنموذج معايير عند APL وخارجها لا يُنفَّذ عندهم. سائل منوي: PCRM بتحويل إلزامي (سعر غير منشور) / My Fertility Labs بلا تحويل من ٥٥٠$.</div>
-      <div class="note"><b>كالغاري (بديل انتقال):</b> APL ‏٠$ كإدمنتون؛ سائل منوي مغطى بالكامل ٠$ بتحويل عند Regional Fertility Program ‏(2000 Veteran's Place NW). AvoVita الخاص غالٍ (قائمة كاملة ~٣٬٧٨٥$؛ حزمة هرمونات رجالية ٦٩٩$) — احتياطي أخير لبندين فقط: DHT ‏١٤٩$ + Homocysteine ‏١٥٥$ + رسم جمع ٨٥$.</div>
+      ٢ — <b>التنفيذ بمختبر عام:</b> نقطة NDG — <b>CLSC Benny Farm ‏، 6484 Monkland Ave</b> — السحب بموعد عبر Clic Santé أو 514-734-9911 — التكلفة <b><bdi>٠$</bdi></b> للغالبية الساحقة من لوحتك.</div>
+      <div class="note"><b>المتمم المدفوع الأرخص للعالق فقط — Lilium Diagnostics</b> (1500 Atwater / 1538 Sherbrooke Ouest #200؛ حجز أونلاين بمسار «عندي وصفة/ليس عندي وصفة» لبنود محددة؛ نتائج غالبًا بنفس اليوم بالإيميل): Vitamin D ‏<bdi>٤٠$</bdi> · PSA ‏<bdi>٥٠$</bdi> · Homocysteine ‏<bdi>٨٠$</bdi> · Zinc ‏<bdi>٥٠$</bdi> — وApoB وDHT غير منشورَي السعر عنده (يحتاجان استفسارًا). سقف المتمم الواقعي ~<bdi>٩٠–٢٢٠$</bdi>، ولا يُدفع بند قبل محاولة العام.</div>
+      <div class="warnBox">⚠️ <b>حقيقة مقارنة لا توصية:</b> الخاص الكامل عند Lilium = <b><bdi>٨٨٩$</bdi></b> (قائمة منشورة + رسم زيارة <bdi>٢٩$</bdi>) — يتجاوز حدك <bdi>١٥٠$</bdi> بنحو ستة أضعاف. لا تشترِ الحزمة الكاملة؛ مسارك الحكومي يغطي لوحتك بـ<bdi>٠$</bdi> تقريبًا.</div>
+      <div class="note"><b>سائل منوي خاص إن أردت سرعة (مونتريال):</b> Cryogam ‏<bdi>١٥٠$</bdi> / ovo ‏<bdi>٢٥٠$</bdi> — والعام بتحويل مغطى. <b>دراسة النوم:</b> لا شراء الآن (مراقبة فقط) — خاصها <bdi>٢٩٥–٥٥٠$</bdi> وبوصفة، والعام بتحويل إن ارتفع فرزك.</div>
+      <div class="note"><b>إدمنتون (بديل انتقال):</b> APL عام بتحويل = <bdi>٠$</bdi> للمستطب؛ أرخص تحويل بلا طبيب عائلة: TeleTest ‏<bdi>٤٩$</bdi> (حزم هرمونات <bdi>٧٩$</bdi>) أو Tia Health مجاني بحملة بطاقة ألبرتا. فيتامين D مقيّد بنموذج معايير عند APL وخارجها لا يُنفَّذ عندهم. سائل منوي: PCRM بتحويل إلزامي (سعر غير منشور) / My Fertility Labs بلا تحويل من <bdi>٥٥٠$</bdi>.</div>
+      <div class="note"><b>كالغاري (بديل انتقال):</b> APL ‏<bdi>٠$</bdi> كإدمنتون؛ سائل منوي مغطى بالكامل <bdi>٠$</bdi> بتحويل عند Regional Fertility Program ‏(2000 Veteran's Place NW). AvoVita الخاص غالٍ (قائمة كاملة ~<bdi>٣٬٧٨٥$</bdi>؛ حزمة هرمونات رجالية <bdi>٦٩٩$</bdi>) — احتياطي أخير لبندين فقط: DHT ‏<bdi>١٤٩$</bdi> + Homocysteine ‏<bdi>١٥٥$</bdi> + رسم جمع <bdi>٨٥$</bdi>.</div>
       <div class="rowBtns"><button class="btn btnS btnSm" disabled style="opacity:.55;cursor:not-allowed">حجز موعد طبي للفحص — خطوة قادمة مخططة (يُفعَّل بقرارك لاحقًا، لا حجز فعلي الآن)</button></div>
       <div class="okBox">📞 <b>أول خطوة عملية معروضة:</b> مكالمة GAP — ٨١١ خيار ٣. منها يبدأ كل شيء مجانًا.</div>
     </div>
@@ -768,6 +771,10 @@ function todayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMo
 function day(k){ k=k||todayKey(); if(!S.days[k]) S.days[k]={meals:{},extras:[],creatine:false}; if(!S.days[k].meals)S.days[k].meals={}; if(!S.days[k].extras)S.days[k].extras=[]; if(!S.days[k].water)S.days[k].water={}; if(!S.days[k].mealAdd)S.days[k].mealAdd={}; if(!S.days[k].customApplied)S.days[k].customApplied=[]; return S.days[k]; }
 function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(function(){t.classList.remove("show");},2400); }
 function fmt(n,d){ if(n==null||isNaN(n)) return "—"; return Number(n).toFixed(d==null?0:d).replace(".", "٫"); }
+/* تنسيق مالي موحّد لكل التطبيق: أرقام عربية مشرقية، فاصلة عشرية «٫»، علامة $ بعد الرقم مباشرة، داخل عنصر معزول الاتجاه حتى لا يقلبه RTL أبدًا */
+var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
+function arNum(s){ return String(s).replace(/[0-9]/g,function(c){ return AR_DIGITS[c.charCodeAt(0)-48]; }); }
+function money(n,d){ if(n==null||isNaN(n)) return "—"; return '<bdi class="mny">'+arNum(Number(n).toFixed(d==null?2:d).replace(".","٫"))+'$</bdi>'; }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function sortedDayKeys(){ return Object.keys(S.days).filter(function(k){return S.days[k].weight;}).sort(); }
 /* ============ التنقل ============ */
@@ -786,7 +793,7 @@ function mealTotals(m, qtys){
 }
 var WATER=[["02:00",400],["03:30",250],["05:00",250],["06:30",250],["08:00",250],["09:30",250],["14:00",400],["15:30",250],["17:00",250],["18:30",250],["19:40",200]];
 function tmin(t){ var p=t.split(":"); return (+p[0])*60+(+p[1]); }
-function customMealTotals(cm){ var t={kcal:0,pro:0,carb:0,fat:0}; (cm.items||[]).forEach(function(x){ t.kcal+=x.kcal;t.pro+=x.pro;t.carb+=x.carb;t.fat+=x.fat; }); return t; }
+function customMealTotals(cm){ var t={kcal:0,pro:0,carb:0,fat:0}; (cm.items||[]).forEach(function(x){ t.kcal+=Math.round(x.kcal);t.pro+=Math.round(x.pro*10)/10;t.carb+=Math.round(x.carb);t.fat+=Math.round(x.fat); }); return t; } /* كل مكوّن يُقرَّب كما يُعرض ثم يُجمع — فيساوي الإجمالي مجموع مكوّناته المعروضة دائمًا */
 function renderTimeline(){
  var box=document.getElementById("timeline"); if(!box) return;
  var d=day(); var items=[];
@@ -904,7 +911,7 @@ function renderRecipes(){
   +card("paratha",MEAL1_PARATHA,RECIPES.paratha,(function(){ var pd=parathaDiff(); return '<div class="note"><b>قاعدة يوم البراتا:</b> فعّله من تسلسل «اليوم» بزر «فعّل يوم البراتا» بوجبتك الأولى — قرص واحد (٨٠غ، ~٣٠٠ سعرة / ١٤غ دهون / ٤غ بروتين — قيم تقديرية نموذجية حتى تصل قيم العلبة) يحل محل علبة السردين: السردين يخرج، والبيض وبياض البيض يبقيان. الفرق عن الأساسية: '+(pd.kcal>=0?"+":"")+fmt(pd.kcal)+' سعرة وبروتين '+(pd.pro>=0?"+":"")+fmt(pd.pro)+'غ — ويظهر محسوبًا بشفافية ببطاقة ميزانية يومك. حالة المخزون: <b>يُنهى المخزون (~١٠ أقراص) ثم يتوقف — لا يُعاد شراؤه.</b></div>'; })())
   +card("alt",MEAL1_ALT,RECIPES.alt,'<div class="note">بديل محسوب بدون سردين وبنفس البروتين بالضبط: العلبة تُستبدل بـ +٢٠٠غ بياض بيض سائل وبيضة كاملة إضافية (٧٥٠غ بياض + ٣ بيضات).</div>')
   +card(2,MEALS[2],RECIPES[2])
-  +'<div class="card"><h2>📊 مجموع اليوم الكامل</h2><div class="totBar"><span class="pill">🔥 '+fmt(day1.kcal+day2.kcal)+' سعرة</span><span class="pill">🥩 بروتين '+fmt(day1.pro+day2.pro)+'غ — ثابت</span><span class="pill">🍚 كربوهيدرات '+fmt(day1.carb+day2.carb)+'غ</span><span class="pill">دهون '+fmt(day1.fat+day2.fat)+'غ</span></div><p class="sub">قاعدة خطتك: <b>البروتين ثابت ٢٠٠غ/يوم بالضبط ولا ينقص أبدًا</b>، وسعرات اليوم = معدل حرقك الأساسي BMR ناقص ٥٠٠. BMR الحالي عندك ≈ <b>'+fmt(bmrNow())+' سعرة</b> (Mifflin-St Jeor من وزنك وطولك ١٧٠سم وعمرك) ← هدف اليوم ≈ <b>'+fmt(targetKcal())+' سعرة</b> — ويُعاد حسابه تلقائيًا كلما تغيّر وزنك. بياض البيض السائل هو ذراع الموازنة: أقل سعرات مقابل كل غرام بروتين.</p></div>';
+  +'<div class="card"><h2>📊 مجموع اليوم الكامل</h2><div class="totBar"><span class="pill">🔥 '+fmt(Math.round(day1.kcal)+Math.round(day2.kcal))+' سعرة</span><span class="pill">🥩 بروتين '+fmt(Math.round(day1.pro)+Math.round(day2.pro))+'غ — ثابت</span><span class="pill">🍚 كربوهيدرات '+fmt(Math.round(day1.carb)+Math.round(day2.carb))+'غ</span><span class="pill">دهون '+fmt(Math.round(day1.fat)+Math.round(day2.fat))+'غ</span></div><p class="sub">قاعدة خطتك: <b>البروتين ثابت ٢٠٠غ/يوم بالضبط ولا ينقص أبدًا</b>، وسعرات اليوم = معدل حرقك الأساسي BMR ناقص ٥٠٠. BMR الحالي عندك ≈ <b>'+fmt(bmrNow())+' سعرة</b> (Mifflin-St Jeor من وزنك وطولك ١٧٠سم وعمرك) ← هدف اليوم ≈ <b>'+fmt(targetKcal())+' سعرة</b> — ويُعاد حسابه تلقائيًا كلما تغيّر وزنك. بياض البيض السائل هو ذراع الموازنة: أقل سعرات مقابل كل غرام بروتين.</p></div>';
 }
 document.addEventListener("input",function(e){
  if(e.target.matches("[data-meal]")){ var n=e.target.dataset.meal; renderMealTotOnly(n); }
@@ -959,8 +966,7 @@ document.getElementById("btnAddSahawiq").addEventListener("click",function(){
 function dayConsumed(k){
  var d=S.days[k||todayKey()]; if(!d) return {kcal:0,pro:0,carb:0,fat:0};
  var t={kcal:0,pro:0,carb:0,fat:0};
- [1,2].forEach(function(n){ if(n===2&&d.meal2Cancelled) return; /* وجبة ثانية ملغاة اليوم بقرار المستخدم عبر حارس الإضافة */ if(d.meals&&d.meals[n]){ var mt=mealTotals(MEALS[n],d.meals[n].qtys); t.kcal+=mt.kcal;t.pro+=mt.pro;t.carb+=mt.carb;t.fat+=mt.fat; } if(d.mealAdd&&d.mealAdd[n]) d.mealAdd[n].forEach(function(x){ t.kcal+=x.kcal;t.pro+=x.pro;t.carb+=x.carb;t.fat+=x.fat; }); });
- if(d.paratha&&d.meals&&d.meals[1]){ var pd=parathaDiff(); t.kcal+=pd.kcal; t.pro+=pd.pro; t.carb+=pd.carb; t.fat+=pd.fat; } /* يوم البراتا: البراتا بدل السردين بالوجبة الأولى المعتمدة */
+ [1,2].forEach(function(n){ if(n===2&&d.meal2Cancelled) return; /* وجبة ثانية ملغاة اليوم بقرار المستخدم عبر حارس الإضافة */ if(d.meals&&d.meals[n]){ var mt=mealTotals(MEALS[n],d.meals[n].qtys); if(n===1&&d.paratha){ var pd0=parathaDiff(); mt.kcal+=pd0.kcal; mt.pro+=pd0.pro; mt.carb+=pd0.carb; mt.fat+=pd0.fat; } /* يوم البراتا: فرق البراتا يُدمج بالوجبة الأولى قبل التقريب */ t.kcal+=Math.round(mt.kcal);t.pro+=Math.round(mt.pro);t.carb+=Math.round(mt.carb);t.fat+=Math.round(mt.fat); } if(d.mealAdd&&d.mealAdd[n]) d.mealAdd[n].forEach(function(x){ t.kcal+=x.kcal;t.pro+=x.pro;t.carb+=x.carb;t.fat+=x.fat; }); });
  (d.extras||[]).forEach(function(x){ t.kcal+=x.kcal;t.pro+=x.pro;t.carb+=x.carb;t.fat+=x.fat; });
  (d.customApplied||[]).forEach(function(id){ S.customMeals.forEach(function(cm){ if(cm.id===id){ var ct=customMealTotals(cm); t.kcal+=ct.kcal;t.pro+=ct.pro;t.carb+=ct.carb;t.fat+=ct.fat; } }); });
  return t;
@@ -1077,7 +1083,7 @@ function renderCmDraft(){
  var box=document.getElementById("cmDraft"); if(!box) return;
  if(!cmDraft.length){ box.innerHTML='<p class="sub">مكونات الوجبة: لا شيء بعد — عبّئ أول مكوّن بالأسفل.</p>'; return; }
  var t={kcal:0,pro:0};
- box.innerHTML=cmDraft.map(function(x,i){ t.kcal+=x.kcal; t.pro+=x.pro; return '<div class="ingRow"><div class="nm">'+esc(x.name)+'<small>'+fmt(x.qty)+'غ · '+fmt(x.kcal)+' سعرة · بروتين '+fmt(x.pro,1)+'غ</small></div><button class="btn btnS btnSm" data-delcm="'+i+'">حذف</button></div>'; }).join("")
+ box.innerHTML=cmDraft.map(function(x,i){ t.kcal+=Math.round(x.kcal); t.pro+=Math.round(x.pro*10)/10; return '<div class="ingRow"><div class="nm">'+esc(x.name)+'<small>'+fmt(x.qty)+'غ · '+fmt(x.kcal)+' سعرة · بروتين '+fmt(x.pro,1)+'غ</small></div><button class="btn btnS btnSm" data-delcm="'+i+'">حذف</button></div>'; }).join("")
   +'<div class="totBar"><span class="pill">مجموع الوجبة حتى الآن: '+fmt(t.kcal)+' سعرة · بروتين '+fmt(t.pro)+'غ</span></div>';
 }
 document.getElementById("btnAddToMeal").addEventListener("click",function(){
@@ -1122,7 +1128,7 @@ function renderItems(){
  if(!(d.extras||[]).length) ex.innerHTML='<p class="sub">لا إضافات اليوم بعد.</p>';
  else ex.innerHTML=d.extras.map(function(x,i){
    return '<div class="ingRow"><div class="nm">'+esc(x.name)+'<small>'+fmt(x.qty)+'غ · '+fmt(x.kcal)+' سعرة · بروتين '+fmt(x.pro,1)+'غ · دهون '+fmt(x.fat,1)+'غ</small></div><button class="btn btnS btnSm" data-delextra="'+i+'">حذف</button></div>';
- }).join("")+'<div class="totBar"><span class="pill">مجموع إضافات اليوم: '+fmt(d.extras.reduce(function(a,x){return a+x.kcal;},0))+' سعرة</span></div>';
+ }).join("")+'<div class="totBar"><span class="pill">مجموع إضافات اليوم: '+fmt(d.extras.reduce(function(a,x){return a+Math.round(x.kcal);},0))+' سعرة</span></div>';
 }
 document.addEventListener("click",function(e){
  var ra=e.target.closest("[data-readd]"); if(ra){ var x=S.items[parseInt(ra.dataset.readd,10)]; if(x){ if(!photoGate){ toast("بوابة التصوير أولًا: صوّر الكمية قبل إعادة الإضافة"); return; } guardStart(JSON.parse(JSON.stringify(x)), "day", "item"); } }
@@ -1257,6 +1263,8 @@ function renderMind(){
  document.getElementById("mindSupport").innerHTML='<div class="note"><b>رسالة مدربك النفسي (من التزامك الفعلي):</b><br>'+msg+'</div>';
 }
 /* ============ التقدم والحسابات ============ */
+/* خط الأساس الرسمي الموثق — ٩ ديسمبر ٢٠٢٦: وزن ٩٢٫٨٥كغ وخصر ١٢٠سم؛ يُعرض ببطاقات البطل افتراضيًا ما دام سجل الإدخالات فارغًا، وأول إدخال جديد يأخذ مكانه تلقائيًا */
+var BASELINE={date:"2026-12-09", weight:92.85, waist:120};
 function startData(){
  var ks=sortedDayKeys(); if(!ks.length) return null;
  var k0=ks[0]; return {date:k0, weight:S.days[k0].weight, waist:S.days[k0].waist||null};
@@ -1274,10 +1282,13 @@ function avg7(){
 function estBF(waist,height){ if(!waist||!height) return null; var r=waist/height; var bf=(r-0.35)*95; return Math.max(4,Math.min(55,bf)); } /* معايرة على خط الأساس الموثق: خصر ١٢٠/طول ١٧٠ ← ~٣٤٪ تقديرية */
 function renderProgress(){
  var st=startData(), lt=latestData();
- document.getElementById("hWeight").textContent= lt?fmt(lt.weight,1):"—";
- var bf= lt?estBF(lt.waist,S.profile.height):null;
+ var useBase=!lt; /* سجل الإدخالات فارغ → خط الأساس الموثق هو المعروض ببطاقات البطل */
+ document.getElementById("hWeight").textContent= lt?fmt(lt.weight,1):fmt(BASELINE.weight,2);
+ var bf= lt?estBF(lt.waist,S.profile.height):estBF(BASELINE.waist,S.profile.height);
  document.getElementById("hFat").textContent= bf?fmt(bf,0)+"٪":"—";
- if(st){ var dd=Math.floor((new Date(todayKey())-new Date(st.date))/86400000)+1; document.getElementById("hDay").textContent=dd; } else document.getElementById("hDay").textContent="—";
+ var dd=Math.max(1,Math.floor((new Date(todayKey())-new Date(st?st.date:BASELINE.date))/86400000)+1);
+ document.getElementById("hDay").textContent=dd;
+ var hb=document.getElementById("heroBase"); if(hb) hb.style.display= useBase?"":"none";
  var gb=document.getElementById("goalBox");
  if(!st||!lt||!lt.waist){ gb.innerHTML='<p class="sub">أدخل وزنك وخصرك الأول بقسم «اليوم» — يُحسب تاريخ وصولك المتوقع من أرقامك أنت، لا من أرقام افتراضية.</p>'; document.getElementById("phasesBox").innerHTML=""; }
  else{
@@ -1409,22 +1420,22 @@ function weekNeed(ids){ var g=0; [1,2].forEach(function(n){ MEALS[n].ings.forEac
 var SHOP=[
  {id:"eggwhite", name:"بياض بيض سائل — Burnbrae ‏١كغ", need:weekNeed(["ew","ew2"]), base:"غ", needTxt:"٦٫٢٧ كغ/أسبوع (٨٩٥غ × ٧)", units:[["كغ",1000],["عبوة ١كغ",1000],["غ",1]],
   store:"Walmart Supercentre Décarie", addr:"5400 Rue Jean-Talon O, Montréal, QC H4P 2T5",
-  buy:function(rem){ var p=Math.ceil(rem/1000); return {txt:p+" عبوة × ١كغ", cost:p*9.47, costTxt:p+" × ٩٫٤٧$ = "+fmt(p*9.47,2)+"$"}; },
-  alt:"بديل موثق: PC Blue Menu ‏١كغ = ٩٫٥٠$ في Provigo."},
+  buy:function(rem){ var p=Math.ceil(rem/1000); return {txt:p+" عبوة × ١كغ", cost:p*9.47, costTxt:arNum(p)+" × "+money(9.47)+" = "+money(p*9.47)}; },
+  alt:"بديل موثق: PC Blue Menu ‏١كغ = <bdi>٩٫٥٠$</bdi> في Provigo."},
  {id:"chicken", name:"صدور دجاج (نية)", need:weekNeed(["chk"]), base:"غ", needTxt:"٢٫١ كغ/أسبوع (٣٠٠غ × ٧)", units:[["كغ",1000],["غ",1]],
   store:"Super C St-Jacques (الأرخص بالنشرة)", addr:"6900 Rue Saint-Jacques, Montréal, QC H4B 1V8",
-  buy:function(rem){ var kg=rem/1000; return {txt:fmt(kg,2)+" كغ", cost:kg*10.71, costTxt:"بسعر نشرة Super C ‏١٠٫٧١$/كغ = "+fmt(kg*10.71,2)+"$ · وعند Maxi ‏١٠٫٩٨$/كغ = "+fmt(kg*10.98,2)+"$"}; },
-  alt:"Maxi Saint-Jacques — 6600 Rue Saint-Jacques O, Montréal, QC H4B 1V8 بنشرة ١٠٫٩٨$/كغ. ⚠️ أسعار النشرات تتغير أسبوعيًا والأسعار العادية أعلى — تحقق من نشرة هذا الأسبوع قبل الشراء."},
+  buy:function(rem){ var kg=rem/1000; return {txt:fmt(kg,2)+" كغ", cost:kg*10.71, costTxt:"بسعر نشرة Super C ‏"+money(10.71)+"/كغ = "+money(kg*10.71)+" · وعند Maxi ‏"+money(10.98)+"/كغ = "+money(kg*10.98)}; },
+  alt:"Maxi Saint-Jacques — 6600 Rue Saint-Jacques O, Montréal, QC H4B 1V8 بنشرة <bdi>١٠٫٩٨$</bdi>/كغ. ⚠️ أسعار النشرات تتغير أسبوعيًا والأسعار العادية أعلى — تحقق من نشرة هذا الأسبوع قبل الشراء."},
  {id:"sardine", name:"سردين بزيت الزيتون ١٢٥غ — Sea Castle", need:7, base:"علبة", needTxt:"٧ علب/أسبوع (علبة × ٧)", units:[["علبة",1]],
   store:"Provigo", addr:"(فروع Provigo بمونتريال)",
-  buy:function(rem){ return {txt:fmt(rem)+" علبة", cost:rem*2.49, costTxt:fmt(rem)+" × ٢٫٤٩$ = "+fmt(rem*2.49,2)+"$"}; },
-  alt:"بدائل موثقة في Provigo: ‏GoldSeal ‏١٢٥غ = ١٫٩٩$ · ‏No Name ‏١٠٦غ = ١٫٩٩$ — إن بدّلت لها ينقص الأسبوع ~٣٫٥٠$."},
+  buy:function(rem){ return {txt:fmt(rem)+" علبة", cost:rem*2.49, costTxt:arNum(fmt(rem))+" × "+money(2.49)+" = "+money(rem*2.49)}; },
+  alt:"بدائل موثقة في Provigo: ‏GoldSeal ‏١٢٥غ = <bdi>١٫٩٩$</bdi> · ‏No Name ‏١٠٦غ = <bdi>١٫٩٩$</bdi> — إن بدّلت لها ينقص الأسبوع ~<bdi>٣٫٥٠$</bdi>."},
  {id:"egg", name:"بيض كامل", need:14, base:"حبة", needTxt:"١٤ حبة/أسبوع (حبتان × ٧)", units:[["حبة",1],["علبة ١٢",12],["علبة ١٨",18]],
   store:"", addr:"",
   buy:function(rem){ return {txt:fmt(rem)+" حبة"+(rem>0?" — علبة ١٨ تغطي أسبوعك وزيادة":""), cost:null, costTxt:"السعر: يُحدَّث عند أول شراء"}; }},
  {id:"potato", name:"بطاطس — كيس ١٠ رطل", need:weekNeed(["pot2"]), base:"غ", needTxt:"٥٢٥غ/أسبوع (٧٥غ × ٧) — الكيس يكفيك ~٨ أسابيع", units:[["كغ",1000],["كيس ١٠ رطل",4536],["غ",1]],
   store:"Walmart", addr:"(فروع Walmart بمونتريال)",
-  buy:function(rem){ var b=Math.ceil(rem/4536); return {txt:b+" كيس × ١٠ رطل", cost:b*5.94, costTxt:b+" × ٥٫٩٤$ = "+fmt(b*5.94,2)+"$"}; }},
+  buy:function(rem){ var b=Math.ceil(rem/4536); return {txt:b+" كيس × ١٠ رطل", cost:b*5.94, costTxt:arNum(b)+" × "+money(5.94)+" = "+money(b*5.94)}; }},
  {id:"rice", name:"رز بسمتي طويل (Gelda Gold) — كيس ٦كغ", need:weekNeed(["rice"]), base:"غ", needTxt:"١٤٠غ/أسبوع (٢٠غ × ٧) — كيسك ٦كغ يكفيك ~٤٣ أسبوعًا", units:[["كغ",1000],["كيس ٦كغ",6000],["غ",1]],
   store:"", addr:"",
   buy:function(rem){ return {txt:"حصة الأسبوع من كيسك: "+fmt(rem)+"غ", cost:null, costTxt:"السعر: يُحدَّث عند أول شراء — كيس Gelda Gold الحالي عندك بالبيت أصلًا"}; }},
@@ -1458,8 +1469,8 @@ function renderShopResults(){
      : '<div class="note"><b>تشتري:</b> '+b.txt+'<br><b>السعر:</b> '+b.costTxt+(m.store?'<br><b>من:</b> '+m.store+' — '+m.addr:"")+(m.alt?'<br>'+m.alt:"")+'</div>';
  });
  var tb=document.getElementById("shopTotal");
- if(tb) tb.innerHTML='<div class="card" style="margin-top:12px;background:var(--card2)"><h2>💰 ميزانية التسوق هذا الأسبوع</h2><div class="totBar"><span class="pill">الإجمالي بالأسعار الموثقة: ~'+fmt(total,2)+'$</span></div>'
-  +'<p class="sub">تفصيله: بياض البيض بالعبوات الكاملة + الدجاج بسعر نشرة Super C + السردين Sea Castle + حصة البطاطس والرز من أكياسهما الكبيرة.'+(unpriced.length?' لا يشمل: '+unpriced.join("، ")+' — أسعارها «تُحدَّث عند أول شراء» كما طلبت، فلا أخترع لك رقمًا.':"")+' بياض البيض هو بندك الأكبر الآن (~٥٩–٦٦$/أسبوع) لأنه ذراع بروتينك الأرخص سعراتً.</p></div>';
+ if(tb) tb.innerHTML='<div class="card" style="margin-top:12px;background:var(--card2)"><h2>💰 ميزانية التسوق هذا الأسبوع</h2><div class="totBar"><span class="pill">الإجمالي بالأسعار الموثقة: ~'+money(total,2)+'</span></div>'
+  +'<p class="sub">تفصيله: بياض البيض بالعبوات الكاملة + الدجاج بسعر نشرة Super C + السردين Sea Castle + حصة البطاطس والرز من أكياسهما الكبيرة.'+(unpriced.length?' لا يشمل: '+unpriced.join("، ")+' — أسعارها «تُحدَّث عند أول شراء» كما طلبت، فلا أخترع لك رقمًا.':"")+' بياض البيض هو بندك الأكبر الآن (~<bdi>٥٩–٦٦$</bdi>/أسبوع) لأنه ذراع بروتينك الأرخص سعراتً.</p></div>';
 }
 document.addEventListener("click",function(e){
  var hb=e.target.closest("[data-shop-have]"); if(hb){ var id=hb.dataset.shopHave; var st=S.stock[id]||{have:false,qty:"",unit:0}; st.have=!st.have; S.stock[id]=st; save(); renderShop(); }
@@ -1479,10 +1490,10 @@ function renderCostco(){
  if(!p||p<=0){ box.innerHTML='<div class="note">أدخل سعر الرف إن رأيته — يعيد التطبيق حساب جدوى العضوية من بياض بيضك وحده (تحتاج ٦٫٢٧ كغ/أسبوع) ويعرض نقطة التعادل.</div>'; return; }
  var perKg=p/2, wkNeedKg=weekNeed(["ew","ew2"])/1000;
  var wkSave=(9.47-perKg)*wkNeedKg;
- if(wkSave<=0){ box.innerHTML='<div class="warnBox">بهذا السعر ('+fmt(p,2)+'$ للكرتونة = '+fmt(perKg,2)+'$/كغ) Kirkland ليس أرخص من Walmart ‏(٩٫٤٧$/كغ) — بياض البيض لا يبرر العضوية إطلاقًا.</div>'; return; }
+ if(wkSave<=0){ box.innerHTML='<div class="warnBox">بهذا السعر ('+money(p,2)+' للكرتونة = '+money(perKg,2)+'/كغ) Kirkland ليس أرخص من Walmart ‏('+money(9.47,2)+'/كغ) — بياض البيض لا يبرر العضوية إطلاقًا.</div>'; return; }
  var yrSave=wkSave*52, be=74.73/wkSave;
- if(yrSave>74.73) box.innerHTML='<div class="okBox">بهذا السعر: توفيرك من بياض البيض وحده ≈ '+fmt(wkSave,2)+'$/أسبوع ≈ '+fmt(yrSave,0)+'$/سنة. <b>نقطة التعادل: العضوية العادية (٧٤٫٧٣$) تعوّض نفسها خلال ~'+fmt(be,1)+' أسبوع</b>، وصافي توفيرك السنوي بعدها ≈ '+fmt(yrSave-74.73,0)+'$ — عندها فقط تصبح Gold Star مبررة، والتنفيذية (١٤٩٫٤٧$) تبقى غير موصى بها.</div>';
- else box.innerHTML='<div class="warnBox">بهذا السعر: توفيرك ≈ '+fmt(wkSave,2)+'$/أسبوع ≈ '+fmt(yrSave,0)+'$/سنة — أقل من رسم العادية ٧٤٫٧٣$/سنة، ونقطة التعادل (~'+fmt(be,1)+' أسبوع) أطول من سنة العضوية نفسها. <b>الحكم يبقى: لا تُجدَّد.</b></div>';
+ if(yrSave>74.73) box.innerHTML='<div class="okBox">بهذا السعر: توفيرك من بياض البيض وحده ≈ '+money(wkSave,2)+'/أسبوع ≈ '+money(yrSave,0)+'/سنة. <b>نقطة التعادل: العضوية العادية ('+money(74.73)+') تعوّض نفسها خلال ~'+fmt(be,1)+' أسبوع</b>، وصافي توفيرك السنوي بعدها ≈ '+money(yrSave-74.73,0)+' — عندها فقط تصبح Gold Star مبررة، والتنفيذية ('+money(149.47)+') تبقى غير موصى بها.</div>';
+ else box.innerHTML='<div class="warnBox">بهذا السعر: توفيرك ≈ '+money(wkSave,2)+'/أسبوع ≈ '+money(yrSave,0)+'/سنة — أقل من رسم العادية '+money(74.73)+'/سنة، ونقطة التعادل (~'+fmt(be,1)+' أسبوع) أطول من سنة العضوية نفسها. <b>الحكم يبقى: لا تُجدَّد.</b></div>';
 }
 document.getElementById("inCostcoEW").addEventListener("input",function(){ S.costcoEW=this.value; save(); renderCostco(); });
 document.getElementById("supPhoto").addEventListener("change",function(){
@@ -1797,30 +1808,30 @@ var LAB_BASIC=[
  {id:"fsh",n:"FSH",note:"",ref:"~١٫٥–١٢٫٤ وحدة/لتر",cov:"gov"},
  {id:"prl",n:"برولاكتين",note:"أساسي لا اختياري لمشكلتك الجنسية — ارتفاعه وحده يخفض الرغبة والانتصاب",ref:"~٤–١٥ نانوغرام/مل",cov:"gov"},
  {id:"tsh",n:"TSH + Free T4",note:"TSH مغطى روتينيًا؛ Free T4 مقيّد باستطبابات INESSS",ref:"TSH ~٠٫٤–٤٫٥",cov:"gov"},
- {id:"psa",n:"PSA كلي",note:"مقيّد: قرار طبي مستنير — بعمر ٤٤ مع أعراض بولية يقرره الطبيب. أرخص متمم مدفوع موثق إن قُرر خارج التغطية: Lilium ‏٥٠$",ref:"حسب العمر — قرار الطبيب",cov:"cond"},
+ {id:"psa",n:"PSA كلي",note:"مقيّد: قرار طبي مستنير — بعمر ٤٤ مع أعراض بولية يقرره الطبيب. أرخص متمم مدفوع موثق إن قُرر خارج التغطية: Lilium ‏<bdi>٥٠$</bdi>",ref:"حسب العمر — قرار الطبيب",cov:"cond"},
  {id:"a1c",n:"سكر تراكمي HbA1c",note:"أساسي لا اختياري لمشكلتك الجنسية — سكر غير منضبط يفسّر ضعف الانتصاب وحده",ref:"<٥٫٧٪ طبيعي",cov:"gov"},
  {id:"glu",n:"جلوكوز صائم",note:"",ref:"~٣٫٩–٥٫٥ مليمول/لتر",cov:"gov"},
  {id:"lip",n:"ملف دهون كامل",note:"كولسترول كلي، LDL، HDL، دهون ثلاثية",ref:"حسب بطاقة المختبر",cov:"gov"},
  {id:"liv",n:"إنزيمات كبد ALT/AST/GGT/ALP + بيليروبين",note:"ALT وGGT وALP والبيليروبين مغطاة روتينيًا؛ AST نادرًا يُطلب إن كان ALT طبيعيًا. دهون الكبد مرآة الحشوية",ref:"حسب بطاقة المختبر",cov:"gov"},
  {id:"kid",n:"كرياتينين + eGFR + يوريا",note:"سلامة الكلى مع بروتين ٢٠٠غ وكرياتين",ref:"eGFR >٦٠",cov:"gov"},
  {id:"cbc",n:"CBC — تعداد دم كامل",note:"",ref:"حسب بطاقة المختبر",cov:"gov"},
- {id:"vitd",n:"فيتامين D ‏(25-OH)",note:"مقيّد بمعايير صارمة وفاصل ~١٢٠ يومًا بين قياسين — لا إعادة قبل ذلك. أرخص متمم مدفوع موثق: Lilium ‏٤٠$",ref:"~٧٥–٢٥٠ نانومول/لتر",cov:"cond"},
+ {id:"vitd",n:"فيتامين D ‏(25-OH)",note:"مقيّد بمعايير صارمة وفاصل ~١٢٠ يومًا بين قياسين — لا إعادة قبل ذلك. أرخص متمم مدفوع موثق: Lilium ‏<bdi>٤٠$</bdi>",ref:"~٧٥–٢٥٠ نانومول/لتر",cov:"cond"},
  {id:"uri",n:"تحليل بول",note:"",ref:"حسب بطاقة المختبر",cov:"gov"}];
 var LAB_EXT=[
  {id:"ft",n:"تستوستيرون حر + SHBG + ألبومين",note:"مقيّد بشروط — يُحسب بالشبكة العامة عند الاستطباب، لا يُشترى خاصًا افتراضيًا",cov:"cond"},
  {id:"e2",n:"إستراديول (حساس)",note:"مغطى روتينيًا بتحويل — ولمشكلتك الجنسية يُعامل كأساسي عمليًا",cov:"gov"},
  {id:"dhea",n:"DHEA-S",note:"مغطى روتينيًا بتحويل",cov:"gov"},
- {id:"dht",n:"DHT",note:"غير مغطى عادة — مدفوع إن طلبه الطبيب؛ سعره غير منشور عند Lilium (يحتاج استفسارًا)، وبكالغاري AvoVita ‏١٤٩$ + رسم جمع",cov:"no"},
+ {id:"dht",n:"DHT",note:"غير مغطى عادة — مدفوع إن طلبه الطبيب؛ سعره غير منشور عند Lilium (يحتاج استفسارًا)، وبكالغاري AvoVita ‏<bdi>١٤٩$</bdi> + رسم جمع",cov:"no"},
  {id:"apob",n:"ApoB",note:"مقيّد: مختبرات متخصصة بتحويل؛ سعره غير منشور عند Lilium (يحتاج استفسارًا) — أدق من LDL وحده لخطر القلب",cov:"cond"},
  {id:"ins",n:"إنسولين صائم",note:"مقاومة الإنسولين مع الجلوكوز — تغطيته تُؤكَّد مع التحويل",cov:"maybe"},
  {id:"b12",n:"فيتامين B12",note:"مغطى روتينيًا بتحويل",cov:"gov"},
  {id:"fer",n:"فيريتين",note:"مخزون الحديد — مغطى روتينيًا بتحويل",cov:"gov"},
- {id:"zn",n:"زنك",note:"مغطى روتينيًا بتحويل؛ أرخص متمم مدفوع موثق: Lilium ‏٥٠$. والزنك يُكمَّل عند ثبوت نقصه فقط",cov:"gov"},
- {id:"hcy",n:"هوموسيستين",note:"مقيّد باستطبابات محدودة؛ أرخص متمم مدفوع موثق: Lilium ‏٨٠$ (وبكالغاري AvoVita ‏١٥٥$ + رسم جمع)",cov:"cond"},
+ {id:"zn",n:"زنك",note:"مغطى روتينيًا بتحويل؛ أرخص متمم مدفوع موثق: Lilium ‏<bdi>٥٠$</bdi>. والزنك يُكمَّل عند ثبوت نقصه فقط",cov:"gov"},
+ {id:"hcy",n:"هوموسيستين",note:"مقيّد باستطبابات محدودة؛ أرخص متمم مدفوع موثق: Lilium ‏<bdi>٨٠$</bdi> (وبكالغاري AvoVita ‏<bdi>١٥٥$</bdi> + رسم جمع)",cov:"cond"},
  {id:"ua",n:"حمض يوريك",note:"مغطى روتينيًا بتحويل — نقرس/كلى",cov:"gov"},
  {id:"crp",n:"hs-CRP",note:"مغطى روتينيًا بتحويل — التهاب منخفض الدرجة",cov:"gov"},
  {id:"cor",n:"كورتيزول صباحي",note:"عند الحاجة فقط — تغطيته تُؤكَّد مع التحويل",cov:"maybe"}];
-var LAB_SEMEN={id:"sem",n:"تحليل سائل منوي",note:"بند مستقل: موعد منفصل وصيام ٢–٥ أيام قبله — مغطى بتحويل بالمسار العام؛ خاصًا إن أردت سرعة بمونتريال: Cryogam ‏١٥٠$ / ovo ‏٢٥٠$، وبكالغاري مغطى بالكامل ٠$ بتحويل عند Regional Fertility Program",cov:"gov"};
+var LAB_SEMEN={id:"sem",n:"تحليل سائل منوي",note:"بند مستقل: موعد منفصل وصيام ٢–٥ أيام قبله — مغطى بتحويل بالمسار العام؛ خاصًا إن أردت سرعة بمونتريال: Cryogam ‏<bdi>١٥٠$</bdi> / ovo ‏<bdi>٢٥٠$</bdi>، وبكالغاري مغطى بالكامل <bdi>٠$</bdi> بتحويل عند Regional Fertility Program",cov:"gov"};
 var DOCTOR_ITEMS=[
  {id:"uro",n:"فحص مسالك عام + نقاش البروستاتا وPSA",note:"خصيتاك سليمتان بتصريحك — لا بند دوالي هنا؛ البند للبروستاتا والفحص العام فقط"},
  {id:"meds",n:"مراجعة أدوية مؤثرة",note:"أي دواء حالي قد يؤثر بالرغبة/الانتصاب/القذف — راجعه مع طبيبك أو الصيدلي"},
@@ -1828,12 +1839,13 @@ var DOCTOR_ITEMS=[
  {id:"sleepdoc",n:"النوم: مراقبة فقط حاليًا",note:"شخيرك موضعي نادر ويزول بتعديل الرأس — استبيان STOP-BANG بالأسفل للفرز فقط؛ دراسة نوم حكومية بتحويل طبيب فقط إن ارتفع الفرز أو تفاقمت الأعراض، ولا فحص نوم خاص مدفوع الآن"}];
 var BANG_Q=["شخير مرتفع يسمعه غيرك؟","تعب/نعاس نهاري متكرر؟","لاحظ أحد توقف تنفسك أثناء النوم؟","ضغط دم مرتفع أو تُعالج منه؟","مؤشر كتلة جسمك فوق ٣٥؟ (أنت ~٣٢ — أجب بصراحة)","عمرك فوق ٥٠؟ (أنت ٤٤)","محيط رقبتك فوق ٤٠ سم؟","ذكر؟"];
 function curCycle(){ var cs=S.labs.cycles; if(!cs.length) return null; var sel=document.getElementById("labCycleSel"); var id=sel&&sel.value; for(var i=0;i<cs.length;i++) if(cs[i].id===id) return cs[i]; return cs[cs.length-1]; }
+var labDelAsk=false; /* حالة تأكيد حذف الدورة داخل الصفحة */
 function labRow(t,cy){
  var r=(cy&&cy.tests&&cy.tests[t.id])||{};
- var covTxt= t.cov==="gov"? '<span class="pill pillOk">مغطى روتينيًا — RAMQ بتحويل طبيب (٠$)</span>' : t.cov==="cond"? '<span class="pill pillWarn">مقيّد بشروط — يقرره الطبيب/الاستطباب</span>' : t.cov==="no"? '<span class="pill pillBad">غير مغطى عادة — مدفوع إن طُلب</span>' : '<span class="pill pillWarn">قد لا يُغطى — عند الحاجة فقط</span>';
+ var covTxt= t.cov==="gov"? '<span class="pill pillOk">مغطى روتينيًا — RAMQ بتحويل طبيب (<bdi>٠$</bdi>)</span>' : t.cov==="cond"? '<span class="pill pillWarn">مقيّد بشروط — يقرره الطبيب/الاستطباب</span>' : t.cov==="no"? '<span class="pill pillBad">غير مغطى عادة — مدفوع إن طُلب</span>' : '<span class="pill pillWarn">قد لا يُغطى — عند الحاجة فقط</span>';
  return '<div class="labRow"><div class="nm">'+t.n+(t.note?'<small>'+t.note+'</small>':"")+(t.ref?'<small>المرجع: '+t.ref+'</small>':"")+'<small>'+covTxt+'</small></div>'
   +'<button class="btn '+(r.done?"btnP":"btnS")+' btnSm" data-labdone="'+t.id+'">'+(r.done?"تم ✓":"لم يتم")+'</button>'
-  +(t.cov==="gov"? '<span class="pill">السعر: مغطى</span>' : '<input type="number" inputmode="decimal" placeholder="السعر $" data-labprice="'+t.id+'" value="'+(r.price!=null?r.price:"")+'" aria-label="سعر '+t.n+'">')
+  +(t.cov==="gov"? '<span class="pill">السعر: مغطى</span>' : '<input type="number" inputmode="decimal" placeholder="السعر" data-labprice="'+t.id+'" value="'+(r.price!=null?r.price:"")+'" aria-label="سعر '+t.n+'">')
   +'<input type="text" placeholder="النتيجة" data-labresult="'+t.id+'" value="'+(r.result||"")+'" aria-label="نتيجة '+t.n+'"></div>';
 }
 function renderLabs(){
@@ -1846,9 +1858,12 @@ function renderLabs(){
    function totals(list){ var done=0, sum=0, unpriced=0; list.forEach(function(t){ var r=(cy.tests||{})[t.id]||{}; if(r.done){ done++; if(t.cov!=="gov"){ if(r.price!=null&&r.price!=="") sum+=parseFloat(r.price)||0; else unpriced++; } } }); return {done:done,sum:sum,unpriced:unpriced}; }
    var tb=totals(LAB_BASIC), te=totals(LAB_EXT), ts=totals([LAB_SEMEN]);
    box.innerHTML='<h3>الطبقة الأساسية — المسار الحكومي بتحويل طبيب أولًا</h3>'+LAB_BASIC.map(function(t){return labRow(t,cy);}).join("")
-    +'<h3>الطبقة الموسّعة — التغطية متفاوتة، ببطاقة كل فحص حكمها</h3><div class="note">ليست قاعدة شراء: كثير منها مغطى روتينيًا بتحويل (إستراديول، DHEA-S، B12، فيريتين، زنك، hs-CRP، حمض يوريك)، وبعضها مقيّد بشروط (حر/SHBG، ApoB، هوموسيستين)، وDHT غير مغطى عادة. لا يُدفع بند خاص قبل محاولة المسار العام — سقف المتمم المدفوع الواقعي للعالق فقط ~٩٠–٢٢٠$.</div>'+LAB_EXT.map(function(t){return labRow(t,cy);}).join("")
+    +'<h3>الطبقة الموسّعة — التغطية متفاوتة، ببطاقة كل فحص حكمها</h3><div class="note">ليست قاعدة شراء: كثير منها مغطى روتينيًا بتحويل (إستراديول، DHEA-S، B12، فيريتين، زنك، hs-CRP، حمض يوريك)، وبعضها مقيّد بشروط (حر/SHBG، ApoB، هوموسيستين)، وDHT غير مغطى عادة. لا يُدفع بند خاص قبل محاولة المسار العام — سقف المتمم المدفوع الواقعي للعالق فقط ~<bdi>٩٠–٢٢٠$</bdi>.</div>'+LAB_EXT.map(function(t){return labRow(t,cy);}).join("")
     +'<h3>بند مستقل</h3>'+labRow(LAB_SEMEN,cy)
-    +'<div class="totBar"><span class="pill">منجز: '+(tb.done+te.done+ts.done)+' فحص</span><span class="pill">مدفوع فعليًا (غير المغطى): '+fmt(tb.sum+te.sum+ts.sum,2)+'$</span>'+((tb.unpriced+te.unpriced+ts.unpriced)?'<span class="pill pillWarn">'+(tb.unpriced+te.unpriced+ts.unpriced)+' فحص منجز سعره «يُحدَّد» بعد — أدخل سعره من فاتورتك</span>':"")+'</div>';
+    +'<div class="totBar"><span class="pill">منجز: '+(tb.done+te.done+ts.done)+' فحص</span><span class="pill">مدفوع فعليًا (غير المغطى): '+money(tb.sum+te.sum+ts.sum,2)+'</span>'+((tb.unpriced+te.unpriced+ts.unpriced)?'<span class="pill pillWarn">'+(tb.unpriced+te.unpriced+ts.unpriced)+' فحص منجز سعره «يُحدَّد» بعد — أدخل سعره من فاتورتك</span>':"")+'</div>'
+    +(labDelAsk
+      ? '<div class="warnBox">⚠️ <b>حذف دورة '+esc(cy.date||"")+' — '+esc(cy.center||"مركز")+' ('+esc(cy.city||"")+') نهائيًا؟</b> ستُحذف كل حالاتها وأسعارها ونتائجها، ولا يمكن التراجع عن الحذف.<div class="rowBtns"><button class="btn btnW btnSm" data-delcycle="yes">نعم — احذف الدورة نهائيًا</button><button class="btn btnS btnSm" data-delcycle="no">إلغاء — أبقِ الدورة</button></div></div>'
+      : '<div class="rowBtns"><button class="btn btnW btnSm" data-delcycle="ask">🗑️ حذف هذه الدورة</button></div>');
  }
  var db=document.getElementById("doctorBox");
  if(db) db.innerHTML=DOCTOR_ITEMS.map(function(it){ var done=S.labs.doctor[it.id]; return '<div class="labRow"><div class="nm">'+it.n+'<small>'+it.note+'</small></div><button class="btn '+(done?"btnP":"btnS")+' btnSm" data-docdone="'+it.id+'">'+(done?"تم ✓":"لم يتم")+'</button></div>'; }).join("");
@@ -1876,15 +1891,20 @@ function labDueInfo(){
  return {label:nxt.label, date:nxt.date.toISOString().slice(0,10), due:nxt.date<=now};
 }
 document.getElementById("btnNewCycle").addEventListener("click",function(){
+ labDelAsk=false;
  var c={id:"cy"+Date.now(), date:document.getElementById("labDate").value||todayKey(), center:document.getElementById("labCenter").value||"", city:document.getElementById("labCity").value, tests:{}};
  S.labs.cycles.push(c); save(); renderLabs(); toast("فُتحت دورة فحص جديدة ✓");
  var sel=document.getElementById("labCycleSel"); if(sel) sel.value=c.id; renderLabs();
 });
-document.getElementById("labCycleSel").addEventListener("change",renderLabs);
+document.getElementById("labCycleSel").addEventListener("change",function(){ labDelAsk=false; renderLabs(); });
 document.addEventListener("click",function(e){
  var ld=e.target.closest("[data-labdone]"); if(ld){ var cy=curCycle(); if(!cy) return; cy.tests=cy.tests||{}; var r=cy.tests[ld.dataset.labdone]||{}; r.done=!r.done; cy.tests[ld.dataset.labdone]=r; save(); renderLabs(); }
  var dd=e.target.closest("[data-docdone]"); if(dd){ var id=dd.dataset.docdone; S.labs.doctor[id]=!S.labs.doctor[id]; save(); renderLabs(); }
  var bg=e.target.closest("[data-bang]"); if(bg){ var parts=bg.dataset.bang.split(":"); S.labs.bang["q"+parts[0]]=parseInt(parts[1],10); save(); renderLabs(); }
+ var dcy=e.target.closest("[data-delcycle]"); if(dcy){ var act=dcy.dataset.delcycle;
+   if(act==="ask"){ labDelAsk=true; renderLabs(); }
+   else if(act==="no"){ labDelAsk=false; renderLabs(); }
+   else if(act==="yes"){ var cyd=curCycle(); if(cyd){ S.labs.cycles=S.labs.cycles.filter(function(c){return c.id!==cyd.id;}); save(); } labDelAsk=false; renderLabs(); toast("حُذفت دورة الفحص ✓"); } }
 });
 document.addEventListener("input",function(e){
  var lp=e.target.closest("[data-labprice]"); if(lp){ var cy=curCycle(); if(!cy) return; cy.tests=cy.tests||{}; var r=cy.tests[lp.dataset.labprice]||{}; r.price=lp.value; cy.tests[lp.dataset.labprice]=r; save(); /* بلا إعادة رسم هنا حتى لا يفقد حقل السعر تركيزه أثناء الكتابة — الإجمالي يتحدث عند أي تبديل حالة */ }
